@@ -1,5 +1,5 @@
 """
-83_phone_recognizer_mdd.py — Off-the-shelf phone-recognizer MDD reference (rebuttal 2026-11-25).
+phone_recognizer_mdd.py — Off-the-shelf phone-recognizer MDD reference (rebuttal 2026-11-25).
 
 Recognizer: facebook/wav2vec2-lv-60-espeak-cv-ft (Common Voice, espeak IPA; NOT trained
 on L2-Arctic). Greedy CTC decoding from vocab.json (no phonemizer needed). IPA -> ARPAbet,
@@ -10,7 +10,7 @@ to the preceding word). No threshold or tuning on our data.
 Writes, for the phoneme subset (or --sample-csv):
   outputs/20261125_rebuttal/recognized_phones.jsonl   (speaker, file_id, recognized_flat)
   outputs/20261125_rebuttal/responses_mdd_w2v.jsonl  (pseudo-responses in ladder format,
-      model_key=w2v_mdd, condition=MDD) -> scored by 81_phone_level_diagnosis.py
+      model_key=w2v_mdd, condition=MDD) -> scored by phone_level_diagnosis.py
 """
 from __future__ import annotations
 import argparse, json, re

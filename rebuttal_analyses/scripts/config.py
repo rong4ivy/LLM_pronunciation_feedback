@@ -209,8 +209,8 @@ def conditions_for(model_key: str) -> list[str]:
     return TEXT_CONDITIONS + (AUDIO_CONDITIONS if spec.get("multimodal") else [])
 
 # ── Counterfactual probes ─────────────────────────────────────────────────────
-# Kept in config for future use. 02_run_experiment.py honors --cfr but
-# 04_score_cfr.py is not part of the active reporting pipeline.
+# Kept in config for future use. run_experiment.py honors --cfr but
+# score_cfr.py is not part of the active reporting pipeline.
 
 CFR_ALT_L1_PER_UTT  = 1
 CFR_A_PAIRS_PER_UTT = 1

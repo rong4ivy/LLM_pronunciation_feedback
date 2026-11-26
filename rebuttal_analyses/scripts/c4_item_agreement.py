@@ -1,7 +1,7 @@
 """Item-level agreement between C4 with audio and C4 without audio (same model, same utterance)."""
 import json, re, importlib.util, pandas as pd
 B = "outputs/20261005_balanced609_visible/"
-spec = importlib.util.spec_from_file_location("gs", "25_grounded_scorer.py")
+spec = importlib.util.spec_from_file_location("gs", "grounded_scorer.py")
 GS = importlib.util.module_from_spec(spec); spec.loader.exec_module(GS)
 lab = pd.read_csv(B + "gold_phoneme_subset.csv", dtype={"file_id": str})
 keys = {(r.speaker, r.file_id): r.phoneme_label for r in lab.itertuples()}

@@ -1,5 +1,5 @@
 """
-84_mdd_metrics.py — Standard MDD metrics for the LLM phoneme claims (rebuttal 2026-11-25).
+mdd_metrics.py — Standard MDD metrics for the LLM phoneme claims (rebuttal 2026-11-25).
 
 Follows the usual MDD hierarchy (true/false rejection, correct diagnosis / diagnosis error):
   a claimed error DETECTS a gold error if it names the same word (same occurrence rule as GA)
@@ -12,7 +12,7 @@ Follows the usual MDD hierarchy (true/false rejection, correct diagnosis / diagn
 All answered utterances of the 260-utterance phoneme subset count (error-free utterances add FR only).
 A "no" rating contributes no claims. Phone position is not used.
 
-Usage: python 84_mdd_metrics.py [--jsonl FILE] [--tag NAME]
+Usage: python mdd_metrics.py [--jsonl FILE] [--tag NAME]
 Output: outputs/20261125_rebuttal/mdd_metrics_<tag>.{csv,md} and per-utterance counts.
 """
 from __future__ import annotations
@@ -24,9 +24,9 @@ from scipy.optimize import linear_sum_assignment
 import grounded_metrics as GM
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("gs", HERE / "25_grounded_scorer.py")
+spec = importlib.util.spec_from_file_location("gs", HERE / "grounded_scorer.py")
 GS = importlib.util.module_from_spec(spec); spec.loader.exec_module(GS)
-spec = importlib.util.spec_from_file_location("pl", HERE / "81_phone_level_diagnosis.py")
+spec = importlib.util.spec_from_file_location("pl", HERE / "phone_level_diagnosis.py")
 PL = importlib.util.module_from_spec(spec); spec.loader.exec_module(PL)
 ph = PL.ph
 

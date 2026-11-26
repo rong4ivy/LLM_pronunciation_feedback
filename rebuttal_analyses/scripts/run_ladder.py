@@ -1,13 +1,13 @@
 """
-22_run_ladder.py — Run the audited C1-C5 evidence ladder on L2-Arctic.
+run_ladder.py — Run the audited C1-C5 evidence ladder on L2-Arctic.
 
 For each utterance in the balanced union x model x condition, one joint call
 returns the three binary dimensions (phoneme / lexical-stress / temporal
 disfluency). NO L1/gender metadata (main experiment).
 
-  python 22_run_ladder.py --smoke                         # 3 positive probes x models x C1-C5
-  python 22_run_ladder.py --run-id formal_clean_v2_20260801
-  python 22_run_ladder.py --dry-run --limit 4             # print prompts only
+  python run_ladder.py --smoke                         # 3 positive probes x models x C1-C5
+  python run_ladder.py --run-id formal_clean_v2_20260801
+  python run_ladder.py --dry-run --limit 4             # print prompts only
 
 Output -> outputs/responses_ladder_<RUN_ID>.jsonl  (append-only, idempotent)
 """

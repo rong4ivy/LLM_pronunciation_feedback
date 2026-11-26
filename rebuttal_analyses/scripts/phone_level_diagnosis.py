@@ -1,5 +1,5 @@
 """
-81_phone_level_diagnosis.py — Phone-level diagnosis scoring (rebuttal, 2026-11-25).
+phone_level_diagnosis.py — Phone-level diagnosis scoring (rebuttal, 2026-11-25).
 
 Reviewers asked whether the word-level GA hides wrong phonetic diagnoses. This script
 re-scores the EXISTING ladder responses (no new API calls) at the phone level.
@@ -26,7 +26,7 @@ import grounded_metrics as GM
 import importlib.util
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("gs", HERE / "25_grounded_scorer.py")
+spec = importlib.util.spec_from_file_location("gs", HERE / "grounded_scorer.py")
 GS = importlib.util.module_from_spec(spec); spec.loader.exec_module(GS)
 
 EMPTY = {"", "-", "NONE", "NULL", "Ø", "∅", "SIL", "<EPS>", "EPS"}

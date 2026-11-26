@@ -33,11 +33,11 @@ ratings. Local file paths, timestamps and API error payloads were removed.
 
 | Script | Result file | Content |
 |---|---|---|
-| `81_phone_level_diagnosis.py` | `phone_level_diagnosis_*.csv` | Phone-level GA: a reported error counts only if its word, canonical phone and produced phone match the annotation |
-| `82_run_c4_noaudio.py` | (responses above) | Audio-free C4: the C4 prompt with the audio line replaced, same models and settings |
-| `83_phone_recognizer_mdd.py` | (responses above) | Off-the-shelf phone recognizer, IPA to ARPAbet mapping, alignment to the canonical phones |
-| `84_mdd_metrics.py` | `mdd_metrics_*.csv` | Standard phone-level MDD metrics (precision, recall, F1, diagnosis accuracy) |
-| `85_noaudio_bootstrap.py` | `noaudio_bootstrap.csv` | Paired speaker-cluster bootstrap, C4 without audio minus C4 with audio |
+| `phone_level_diagnosis.py` | `phone_level_diagnosis_*.csv` | Phone-level GA: a reported error counts only if its word, canonical phone and produced phone match the annotation |
+| `run_c4_noaudio.py` | (responses above) | Audio-free C4: the C4 prompt with the audio line replaced, same models and settings |
+| `phone_recognizer_mdd.py` | (responses above) | Off-the-shelf phone recognizer, IPA to ARPAbet mapping, alignment to the canonical phones |
+| `mdd_metrics.py` | `mdd_metrics_*.csv` | Standard phone-level MDD metrics (precision, recall, F1, diagnosis accuracy) |
+| `noaudio_bootstrap.py` | `noaudio_bootstrap.csv` | Paired speaker-cluster bootstrap, C4 without audio minus C4 with audio |
 | `c4_item_agreement.py` | `c4_item_agreement.txt` | Utterance-level agreement between C4 with and without audio |
 | `c1_listening_check.py` | `c1_listening_check.txt` | Share of words cited at C1 (no text in the prompt) that occur in the spoken sentence |
 

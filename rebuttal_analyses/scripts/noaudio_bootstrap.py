@@ -1,5 +1,5 @@
 """
-85_noaudio_bootstrap.py — Paired speaker-cluster bootstrap, C4 without audio minus C4 with audio
+noaudio_bootstrap.py — Paired speaker-cluster bootstrap, C4 without audio minus C4 with audio
 (rebuttal 2026-11-25). Utterances valid in BOTH conditions only. Resamples speakers within L1
 (as in the paper's App. B), 5,000 draws, seed 0.
 
@@ -35,7 +35,7 @@ def stats(pos, neg, mdd):
 
 
 def f1d(cd, tr, fr, fa):
-    # same definition as 84_mdd_metrics.py: P = CD/(TR+FR), R = CD/(TR+FA)
+    # same definition as mdd_metrics.py: P = CD/(TR+FR), R = CD/(TR+FA)
     p = cd / (tr + fr) if tr + fr else 0; r = cd / (tr + fa) if tr + fa else 0
     return 2 * p * r / (p + r) if p + r else 0
 

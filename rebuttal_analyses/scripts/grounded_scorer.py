@@ -1,5 +1,5 @@
 """
-25_grounded_scorer.py — Clean deterministic scoring of a C1-C5 ladder run.
+grounded_scorer.py — Clean deterministic scoring of a C1-C5 ladder run.
 
 Locks thresholds, matching rules, and gold hashes in
 outputs/scorer_manifest_<run>.json. EAC is intentionally excluded because
@@ -15,7 +15,7 @@ Reports, per model x condition x dimension:
                  pair and error type are separate and do not enter GA.
   Negatives    : grounded-negative rate + false-localization rate on gold negatives.
 
-Usage: python 25_grounded_scorer.py --jsonl outputs/responses_ladder_<run>.jsonl
+Usage: python grounded_scorer.py --jsonl outputs/responses_ladder_<run>.jsonl
 """
 from __future__ import annotations
 import argparse, collections, glob, hashlib, json, re, time
@@ -35,17 +35,17 @@ DIM_SUBSET = {
     "temporal_disfluency":  ("gold_fluency_subset.csv",  "disfluency_candidate", "fluency_events"),
 }
 # --fluency-gold: provisional pause-based candidates (default) or human consensus
-# from 42_build_human_fluency_gold.py (A/B disagreements are empty -> excluded).
+# from build_human_fluency_gold.py (A/B disagreements are empty -> excluded).
 # Fluency localization gold (fluency_events) stays the pause-alignment events.
 FLUENCY_GOLD = {
     "candidate": ("gold_fluency_subset.csv",       "disfluency_candidate"),
     "human_p1":  ("gold_fluency_subset_human.csv", "disfluency_human_p1"),
     "human_p2":  ("gold_fluency_subset_human.csv", "disfluency_human_p2"),
-    # 45_finalize_fluency_gold.py: A/B consensus + blind annotator C on disagreements;
+    # finalize_fluency_gold.py: A/B consensus + blind annotator C on disagreements;
     # *_ga drops final-positive items without C-marked pause events (for fluency GA).
     "human_final":    ("gold_fluency_subset_human.csv", "disfluency_human_final"),
     "human_final_ga": ("gold_fluency_subset_human.csv", "disfluency_human_final_ga"),
-    # 69_build_ladder_v2_final.py (2026-10-10): final fluency gold, rounds 1/3/4 + strict rule
+    # build_ladder_v2_final.py (2026-10-10): final fluency gold, rounds 1/3/4 + strict rule
     "final_main":  ("gold_fluency_final.csv", "disfluency_final_main"),
     "final_full":  ("gold_fluency_final.csv", "disfluency_final_full"),
     "final_human": ("gold_fluency_final.csv", "disfluency_final_human"),
