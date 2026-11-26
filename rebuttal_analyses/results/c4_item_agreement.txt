@@ -1,0 +1,2 @@
+gemini: n=258  same rating 0.984  same rating+same word set 0.922  (error utts only 0.859)  same rating+identical claims (word,phones) 0.880
+qwen: n=260  same rating 1.000  same rating+same word set 0.846  (error utts only 0.692)  same rating+identical claims (word,phones) 0.738

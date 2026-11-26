@@ -1,0 +1,3 @@
+gpt4o: responses naming words=255, cited words=449, in OWN sentence=0.71, in random OTHER sentence=0.02
+qwen: responses naming words=412, cited words=742, in OWN sentence=0.87, in random OTHER sentence=0.01
+gemini: responses naming words=363, cited words=655, in OWN sentence=0.79, in random OTHER sentence=0.02

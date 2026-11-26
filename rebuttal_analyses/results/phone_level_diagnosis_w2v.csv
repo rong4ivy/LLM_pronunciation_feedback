@@ -1,0 +1,2 @@
+model,cond,n_neg,n_pos,RA-,RA+,GA+_word,GA+_pair,GA+_full,cited,word_hit/cited,pair_ok/word_hit,full_ok/word_hit,exact_word(GA=1),exact_full(GA=1)
+w2v_mdd,MDD,130,130,0.085,0.892,0.372,0.135,0.135,505.0,0.56,0.265,0.265,0.069,0.015

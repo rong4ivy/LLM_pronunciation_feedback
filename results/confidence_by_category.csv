@@ -1,0 +1,7 @@
+dim,model,confabulated,grounded
+lexical_stress_error,gemini,89.5,89.4
+lexical_stress_error,gpt_audio,78.7,79.5
+lexical_stress_error,qwen,86.2,85.5
+phoneme_error,gemini,94.7,95.0
+phoneme_error,gpt_audio,84.9,85.0
+phoneme_error,qwen,90.7,92.0

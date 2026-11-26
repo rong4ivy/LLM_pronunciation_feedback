@@ -1,0 +1,3 @@
+model,cond,claims,gold,precision,recall,F1,diag_acc,P_diag,R_diag,F1_diag
+gemini,C4NA,380.0,401.0,0.958,0.908,0.932,0.918,0.879,0.833,0.855
+qwen,C4NA,344.0,412.0,0.808,0.675,0.735,0.906,0.733,0.612,0.667

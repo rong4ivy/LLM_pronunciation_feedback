@@ -1,0 +1,2 @@
+model,cond,claims,gold,precision,recall,F1,diag_acc,P_diag,R_diag,F1_diag
+w2v_mdd,MDD,817.0,412.0,0.162,0.32,0.215,0.568,0.092,0.182,0.122
