@@ -31,16 +31,36 @@ ratings. Local file paths, timestamps and API error payloads were removed.
 
 ## Analyses added during the author response
 
-| Script | Result file | Content |
-|---|---|---|
-| `phone_level_diagnosis.py` | `phone_level_diagnosis_*.csv` | Phone-level GA: a reported error counts only if its word, canonical phone and produced phone match the annotation |
-| `mdd_metrics.py` | `mdd_metrics_*.csv` | Standard phone-level MDD metrics (precision, recall, F1, diagnosis accuracy) |
-| `run_c4_noaudio.py` | `model_responses/audio_free_C4.jsonl.gz` | Audio-free C4: the C4 prompt with the audio line replaced, same models and settings |
-| `phone_recognizer_mdd.py` | `model_responses/phone_recognizer_wav2vec2*.jsonl*` | Off-the-shelf phone recognizer, IPA to ARPAbet mapping, alignment to the canonical phones |
+Scripts are in `rebuttal_analyses/scripts/` and results in `rebuttal_analyses/results/`.
+Result files ending in `_ladder` refer to the main experiment, `_c4na` to the audio-free
+C4, and `_w2v` to the phone recognizer. The scripts use the scoring and prompting modules
+of the main pipeline.
 
-The `results/` folder also contains the paired bootstrap of C4 without minus with audio
-(`noaudio_bootstrap.csv`), utterance-level agreement between the two C4 runs
-(`c4_item_agreement.txt`), and the share of words cited at C1 that occur in the spoken
-sentence (`c1_listening_check.txt`). Result files with suffix `_ladder` refer to the main
-experiment, `_c4na` to the audio-free C4, and `_w2v` to the phone recognizer. The scripts
-use the scoring and prompting modules of the main pipeline.
+### Audio-free C4
+
+The C4 prompt with only the audio line replaced, run with the same models and settings.
+
+- Script: `run_c4_noaudio.py`
+- Responses: `model_responses/audio_free_C4.jsonl.gz`
+- Results: `noaudio_bootstrap.csv` (paired bootstrap, without minus with audio) and `c4_item_agreement.txt` (agreement between the two runs)
+
+### Listening check at C1
+
+Share of the words cited at C1, where the prompt contains no text, that occur in the spoken sentence.
+
+- Result: `c1_listening_check.txt`
+
+### Phone-level GA
+
+A reported error counts as correct only if its word, canonical phone and produced phone all match the annotation.
+
+- Script: `phone_level_diagnosis.py`
+- Results: `phone_level_diagnosis_*.csv`
+
+### Comparison with MDD
+
+Standard phone-level MDD metrics (precision, recall, F1, diagnosis accuracy) for the LLMs and for an off-the-shelf phone recognizer aligned to the canonical phones.
+
+- Scripts: `mdd_metrics.py`, `phone_recognizer_mdd.py`
+- Responses: `model_responses/phone_recognizer_wav2vec2.jsonl.gz`, `model_responses/phone_recognizer_wav2vec2_phones.jsonl`
+- Results: `mdd_metrics_*.csv`
