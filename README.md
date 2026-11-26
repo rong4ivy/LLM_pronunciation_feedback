@@ -34,15 +34,13 @@ ratings. Local file paths, timestamps and API error payloads were removed.
 | Script | Result file | Content |
 |---|---|---|
 | `phone_level_diagnosis.py` | `phone_level_diagnosis_*.csv` | Phone-level GA: a reported error counts only if its word, canonical phone and produced phone match the annotation |
-| `run_c4_noaudio.py` | (responses above) | Audio-free C4: the C4 prompt with the audio line replaced, same models and settings |
-| `phone_recognizer_mdd.py` | (responses above) | Off-the-shelf phone recognizer, IPA to ARPAbet mapping, alignment to the canonical phones |
 | `mdd_metrics.py` | `mdd_metrics_*.csv` | Standard phone-level MDD metrics (precision, recall, F1, diagnosis accuracy) |
-| `noaudio_bootstrap.py` | `noaudio_bootstrap.csv` | Paired speaker-cluster bootstrap, C4 without audio minus C4 with audio |
-| `c4_item_agreement.py` | `c4_item_agreement.txt` | Utterance-level agreement between C4 with and without audio |
-| `c1_listening_check.py` | `c1_listening_check.txt` | Share of words cited at C1 (no text in the prompt) that occur in the spoken sentence |
+| `run_c4_noaudio.py` | `model_responses/audio_free_C4.jsonl.gz` | Audio-free C4: the C4 prompt with the audio line replaced, same models and settings |
+| `phone_recognizer_mdd.py` | `model_responses/phone_recognizer_wav2vec2*.jsonl*` | Off-the-shelf phone recognizer, IPA to ARPAbet mapping, alignment to the canonical phones |
 
-Result files with suffix `_ladder` refer to the main experiment, `_c4na` to the
-audio-free C4, and `_w2v` to the phone recognizer. The remaining files in
-`rebuttal_analyses/scripts/` are the pipeline modules these scripts import. Gold error
-tokens are rebuilt from the L2-Arctic annotation with `grounded_gold.py`. Model calls
-read API keys from environment variables only.
+The `results/` folder also contains the paired bootstrap of C4 without minus with audio
+(`noaudio_bootstrap.csv`), utterance-level agreement between the two C4 runs
+(`c4_item_agreement.txt`), and the share of words cited at C1 that occur in the spoken
+sentence (`c1_listening_check.txt`). Result files with suffix `_ladder` refer to the main
+experiment, `_c4na` to the audio-free C4, and `_w2v` to the phone recognizer. The scripts
+use the scoring and prompting modules of the main pipeline.
