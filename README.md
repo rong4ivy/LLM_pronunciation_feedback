@@ -1,7 +1,12 @@
-# Prior over Evidence: Grounding Bottlenecks in LLM-Based Pronunciation Feedback
+# Prior over Evidence: Stereotype-Driven Diagnosis in LLM-Based L2 Pronunciation Feedback
 
-Anonymous code, data labels and model responses for the submission. Audio and the
-original corpus annotations are not redistributed; L2-Arctic and SpeechOcean762 are
+Rong Wang and Kun Sun · [arXiv:2606.15325](https://arxiv.org/abs/2606.15325)
+
+Code for the extended version of arXiv:2606.15325 (current title: *Prior over Evidence:
+Grounding Bottlenecks in LLM-Based Pronunciation Feedback*, under review).
+
+This repository contains the code, data labels and model responses for the paper. Audio and
+the original corpus annotations are not redistributed; L2-Arctic and SpeechOcean762 are
 available from their distributors.
 
 ## Contents
@@ -64,3 +69,5 @@ Standard phone-level MDD metrics (precision, recall, F1, diagnosis accuracy) for
 - Scripts: `mdd_metrics.py`, `phone_recognizer_mdd.py`
 - Responses: `model_responses/phone_recognizer_wav2vec2.jsonl.gz`, `model_responses/phone_recognizer_wav2vec2_phones.jsonl`
 - Results: `mdd_metrics_*.csv`
+
+
