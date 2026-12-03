@@ -1,6 +1,5 @@
 # Prior over Evidence: Stereotype-Driven Diagnosis in LLM-Based L2 Pronunciation Feedback
 
-Rong Wang and Kun Sun · [arXiv:2606.15325](https://arxiv.org/abs/2606.15325)
 
 Code for the extended version of arXiv:2606.15325 (current title: *Prior over Evidence:
 Grounding Bottlenecks in LLM-Based Pronunciation Feedback*, under review).
